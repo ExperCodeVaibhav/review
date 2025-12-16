@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <meta name="generator" content="">
+      <?php include('title.php'); ?>
+      <!-- Google fonts-->
+      <link rel="preconnect" href="https://fonts.googleapis.com/">
+      <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+      <!-- bootstrap icons -->
+      <link rel="stylesheet" href="../../../../cdn.jsdelivr.net/npm/bootstrap-icons%401.5.0/font/bootstrap-icons.css">
+      <!-- swiper carousel css -->
+      <link rel="stylesheet" href="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.css">
+      <!-- style css for this template -->
+      <link href="assets/css/style.css" rel="stylesheet" id="style">
+   </head>
+   <body class="body-scroll" data-page="index">
+      <?php include('header.php'); ?>
+      <!-- main page content -->
+      <div class="main-container container pt-0">
+         <!-- SCREEN 1: Relationship Selection -->
+<div class="claimRel-main" style="display:block;">
+  <div class="claimRel-header">
+    <span class="claimRel-title">Verify Your Relationship</span>
+  </div>
+  <div class="claimRel-body">
+    <div class="claimRel-prompt">Choose your relationship to the profile</div>
+    <form id="claimRel-form">
+      <div class="claimRel-option" data-value="person">
+        <span class="claimRel-radio"></span>
+        <div>
+          <div class="claimRel-label">I am this person</div>
+          <div class="claimRel-desc">Claiming ownership for your personal public profile.</div>
+        </div>
+      </div>
+      <div class="claimRel-option" data-value="rep">
+        <span class="claimRel-radio"></span>
+        <div>
+          <div class="claimRel-label">I am the official representative</div>
+          <div class="claimRel-desc">Acting on behalf of the individual or entity.</div>
+        </div>
+      </div>
+      <div class="claimRel-option" data-value="owner">
+        <span class="claimRel-radio"></span>
+        <div>
+          <div class="claimRel-label">I am the business owner / authorized staff</div>
+          <div class="claimRel-desc">Managing a business or organizational profile.</div>
+        </div>
+      </div>
+      <div class="claimRel-option" data-value="media">
+        <span class="claimRel-radio"></span>
+        <div>
+          <div class="claimRel-label">I manage this brand or media channel</div>
+          <div class="claimRel-desc">Controlling content for a public brand or media platform.</div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="claimRel-footer">
+    <button class="claimRel-nextBtn" id="claimRel-nextBtn" disabled onclick="showScreen('claimVerMethod-main')">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: Choose Verification Method -->
+<div class="claimVerMethod-main" style="display: none;">
+  <div class="claimVerMethod-header">
+    <span class="claimVerMethod-title">Choose Verification Method</span>
+  </div>
+  <div class="claimVerMethod-body">
+    <div class="claimVerMethod-prompt">Choose Verification Method</div>
+    <div class="claimVerMethod-methodList">
+
+      <!-- Email Verification -->
+      <div class="claimVerMethod-box" data-method="email">
+        <div class="claimVerMethod-mainRow">
+          <span class="claimVerMethod-radio"></span>
+          <div>
+            <div class="claimVerMethod-label">Email Verification</div>
+            <div class="claimVerMethod-desc">Send OTP to official email</div>
+          </div>
+        </div>
+        <div class="claimVerMethod-extra email-area" style="display:none;">
+          <label>
+            Official Email<br>
+            <input type="email" class="claimVerMethod-input" placeholder="Enter your email">
+          </label><br>
+          <button class="claimVerMethod-sendOTPBtn">Send OTP</button><br><br>
+          <label>
+            Enter OTP<br>
+            <input type="text" class="claimVerMethod-input" placeholder="Enter OTP">
+          </label>
+        </div>
+      </div>
+
+      <!-- Document Verification -->
+      <div class="claimVerMethod-box" data-method="document">
+        <div class="claimVerMethod-mainRow">
+          <span class="claimVerMethod-radio"></span>
+          <div>
+            <div class="claimVerMethod-label">Document Verification</div>
+            <div class="claimVerMethod-desc">Manual check by platform team (slower)</div>
+          </div>
+        </div>
+        <div class="claimVerMethod-extra document-area" style="display:none;">
+          <label>
+            Upload Documents<br>
+            <input type="file" multiple class="claimVerMethod-input">
+          </label>
+        </div>
+      </div>
+
+      <!-- Social Accounts Verification -->
+      <div class="claimVerMethod-box" data-method="social">
+        <div class="claimVerMethod-mainRow">
+          <span class="claimVerMethod-radio"></span>
+          <div>
+            <div class="claimVerMethod-label">Social Accounts Verification</div>
+            <div class="claimVerMethod-desc">
+              Verify yourself by connecting any of <br> the accounts from the listed platforms
+            </div>
+          </div>
+        </div>
+        <div class="claimVerMethod-extra social-area" style="display:none;">
+          <label>Connect any platform:</label>
+          <div class="social-list-unik">
+                  <div class="social-item-unik">
+                     <div class="social-left-unik">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="social-icon-unik">
+                        <div>
+                           <p class="social-name-unik">Instagram</p>
+                           <p class="social-status-unik connected-unik">Connected</p>
+                        </div>
+                     </div>
+                     <span class="arrow-unik">›</span>
+                  </div>
+                  <div class="social-item-unik">
+                     <div class="social-left-unik">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="social-icon-unik">
+                        <div>
+                           <p class="social-name-unik">YouTube</p>
+                           <p class="social-status-unik notconnected-unik">Not Connected</p>
+                        </div>
+                     </div>
+                     <span class="arrow-unik">›</span>
+                  </div>
+                  <div class="social-item-unik">
+                     <div class="social-left-unik">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="social-icon-unik">
+                        <div>
+                           <p class="social-name-unik">Facebook</p>
+                           <p class="social-status-unik connected-unik">Connected</p>
+                        </div>
+                     </div>
+                     <span class="arrow-unik">›</span>
+                  </div>
+                  <div class="social-item-unik">
+                     <div class="social-left-unik">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" class="social-icon-unik">
+                        <div>
+                           <p class="social-name-unik">Twitter (X)</p>
+                           <p class="social-status-unik connected-unik">Connected</p>
+                        </div>
+                     </div>
+                     <span class="arrow-unik">›</span>
+                  </div>
+                  <div class="social-item-unik">
+                     <div class="social-left-unik">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" class="social-icon-unik">
+                        <div>
+                           <p class="social-name-unik">LinkedIn</p>
+                           <p class="social-status-unik notconnected-unik">Not Connected</p>
+                        </div>
+                     </div>
+                     <span class="arrow-unik">›</span>
+                  </div>
+               </div>
+        </div>
+      </div>
+      <!-- End Social -->
+
+    </div>
+  </div>
+  <div class="claimVerMethod-footer">
+    <button class="claimVerMethod-backBtn" onclick="showScreen('claimRel-main')">Back</button>
+    <button class="claimVerMethod-nextBtn" id="claimVerMethod-nextBtn" disabled onclick="showScreen('claimReview-main')">Next</button>
+  </div>
+</div>
+
+
+<!-- SCREEN 3: Review Your Claim -->
+<div class="claimReview-main" style="display:none;">
+  <div class="claimReview-header">
+    <span class="claimReview-title">Review Your Claim</span>
+  </div>
+  <div class="claimReview-body">
+    <div class="claimReview-panel">
+      <div class="claimReview-panelTitle">Claim Details</div>
+      <table class="claimReview-table">
+        <tr><td>Claim Type</td><td>I am the official representative</td></tr>
+        <tr><td>Official Email</td><td>contact@proservices.com</td></tr>
+        <tr><td>Uploaded Files</td><td>3 files</td></tr>
+        <tr><td>Verification Method</td><td>Email Verification<br>(Recommended)</td></tr>
+      </table>
+    </div>
+    <div class="claimReview-confirm">
+      <label>
+        <input type="checkbox" id="claimReview-checkbox"> I confirm all details are correct and authorize the processing of my claim.
+      </label>
+    </div>
+  </div>
+  <div class="claimReview-footer">
+    <button class="claimReview-backBtn" onclick="showScreen('claimVerMethod-main')">Back</button>
+    <button class="claimReview-submitBtn" id="claimReview-submitBtn" disabled onclick="showScreen('claimSubmit-main')">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: Claim Request Submitted -->
+<div class="claimSubmit-main" style="display:none;">
+  <div class="claimReview-header">
+    <span class="claimReview-title">Claim Request Submitted</span>
+  </div>
+  <div class="claimSubmit-body">
+    <div class="claimSubmit-statusIcon">&#x2714;</div>
+    <div class="claimSubmit-statusMsg">Your claim is now under review.</div>
+    <div class="claimSubmit-statusInfo">Verification usually takes 12–48 hours.</div>
+    <div class="claimSubmit-panel">
+      <div class="claimSubmit-panelTitle">Claim Details</div>
+      <div class="claimSubmit-panelRow">Claim ID <span>#CB12345678</span></div>
+      <div class="claimSubmit-panelRow">Status <span>Under Review</span></div>
+    </div>
+    <div class="claimSubmit-timeline">
+      <div class="claimSubmit-panelTitle">Verification Timeline</div>
+      <div class="claimSubmit-progressBar"><div></div></div>
+      <div class="claimSubmit-timelineInfo">Estimated completion: In 12–48 hours.</div>
+    </div>
+  </div>
+  <div class="claimSubmit-footer">
+    <button class="claimSubmit-backBtn" onclick="showScreen('claimReview-main')">Back</button>
+    <button class="claimSubmit-trackBtn" onclick="showScreen('claimTrack-main')">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: Track Status -->
+<div class="claimTrack-main" style="display:none;">
+  <div class="claimTrack-header">
+    <span class="claimTrack-title">Track Status</span>
+  </div>
+  <div class="claimTrack-body">
+    <div class="claimTrack-panel">
+      <div><b>Claim Progress</b> <span class="claimTrack-date">Expected by April 15, 2024</span></div>
+      <ul class="claimTrack-list">
+        <li class="active">Claim Submitted</li>
+        <li class="active">Verification in Progress</li>
+        <li>Decision Pending</li>
+      </ul>
+    </div>
+    <div class="claimTrack-info">
+      <span class="claimTrack-infoIcon">&#9432;</span>
+      Our team may contact you if additional proof is required. Please check your registered email or Notification area for updates.
+    </div>
+  </div>
+  <div class="claimTrack-footer">
+    <button class="claimTrack-backBtn" onclick="showScreen('claimSubmit-main')">Back</button>
+    <button class="claimTrack-nextBtn" onclick="showScreen('claimApproved-main')">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 6: Claim Approved -->
+<div class="claimApproved-main" style="display:none;">
+  <div class="claimApproved-header">
+    <span class="claimApproved-title">Claim Approved 🎉</span>
+  </div>
+  <div class="claimApproved-body">
+    <div class="claimApproved-panel">
+      <div class="claimApproved-icon">&#x1F389;</div>
+      <div class="claimApproved-panelTitle">Claim Approved 🎉</div>
+      <div class="claimApproved-panelMsg">You now have full access to manage this profile.</div>
+      <div class="claimApproved-badges">
+        <span class="claimApproved-badge claimApproved-byOwner">Claimed by Owner</span>
+        <span class="claimApproved-badge claimApproved-verified">Verified</span>
+      </div>
+    </div>
+  </div>
+  <div class="claimApproved-footer">
+    <button class="claimApproved-backBtn" onclick="showScreen('claimTrack-main')">Back</button>
+    <button class="claimApproved-dashboardBtn" onclick="showScreen('claimReject-main')">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 7: Claim Rejected -->
+<div class="claimReject-main" style="display:none;">
+  <div class="claimReview-header">
+    <span class="claimReview-title">Claim Rejected</span>
+  </div>
+  <div class="claimReject-body">
+    <div class="claimReject-panel">
+      <div class="claimReject-panelTitle">Claim Details</div>
+      <div class="claimReject-reason">Reason for rejection: Incomplete documentation.</div>
+      <div class="claimReject-desc">
+        Your submission lacked the required official government identification.<br>
+        Please ensure all mandatory documents are clearly scanned and uploaded in your next attempt.
+      </div>
+      <div class="claimReject-warning">
+        <span class="claimReject-warningIcon">&#9888;</span>
+        Carefully review our verification guidelines before resubmitting your claim.
+      </div>
+    </div>
+  </div>
+  <div class="claimReject-footer">
+    <button class="claimReject-resubmitBtn">Resubmit Claim</button>
+    <button class="claimReject-backBtn">Contact Support</button>
+  </div>
+</div>
+      </div>
+      <!-- main page content ends -->
+      </main>
+      <!-- Page ends-->
+      <?php include('footer.php'); ?>
+      <!-- Required jquery and libraries -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="assets/js/claimjs.js"></script>
+      <script src="assets/js/jquery-3.3.1.min.js"></script>
+      <script src="assets/js/popper.min.js"></script>
+      <script src="assets/vendor/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+      <!-- cookie js -->
+      <script src="assets/js/jquery.cookie.js"></script>
+      <!-- Customized jquery file  -->
+      <script src="assets/js/main.js"></script>
+      <script src="assets/js/color-scheme.js"></script>
+      <!-- PWA app service registration and works -->
+      <script src="assets/js/pwa-services.js"></script>
+      <!-- Chart js script -->
+      <script src="assets/vendor/chart-js-3.3.1/chart.min.js"></script>
+      <!-- Progress circle js script -->
+      <script src="assets/vendor/progressbar-js/progressbar.min.js"></script>
+      <!-- swiper js script -->
+      <script src="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.js"></script>
+      <!-- page level custom script -->
+      <script src="assets/js/app.js"></script>
+   </body>
+</html>
